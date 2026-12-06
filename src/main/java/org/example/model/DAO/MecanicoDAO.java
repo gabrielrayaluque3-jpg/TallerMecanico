@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+
 public class MecanicoDAO {
 
     private static final String SQL_FIND_ALL =
@@ -30,6 +31,29 @@ public class MecanicoDAO {
     private static final String SQL_DELETE =
             "DELETE FROM mecanico WHERE id_mecanico = ?";
 
+    private static final String SQL_FIND_BY_NOMBRE =
+            "SELECT * FROM mecanico " +
+                    "WHERE nombre LIKE ? OR apellidos LIKE ?";
+
+    private static final String SQL_FIND_BY_ESPECIALIDAD =
+            "SELECT * FROM mecanico WHERE especialidad LIKE ?";
+
+    private static final String SQL_FIND_BY_ESTADO_REPARACION =
+            "SELECT DISTINCT m.* FROM mecanico m " +
+                    "JOIN reparacion r ON m.id_mecanico = r.id_mecanico " +
+                    "WHERE r.estado = ?";
+
+    private static final String SQL_FIND_SIN_REPARACIONES =
+            "SELECT m.* FROM mecanico m " +
+                    "LEFT JOIN reparacion r ON m.id_mecanico = r.id_mecanico " +
+                    "WHERE r.id_reparacion IS NULL";
+
+    private static final String SQL_FIND_CON_MINIMO_REPARACIONES =
+            "SELECT m.* FROM mecanico m " +
+                    "LEFT JOIN reparacion r ON m.id_mecanico = r.id_mecanico " +
+                    "GROUP BY m.id_mecanico " +
+                    "HAVING COUNT(r.id_reparacion) >= ? " +
+                    "ORDER BY COUNT(r.id_reparacion) DESC";
 
     /**
      * Metodo para obtener todos los mecanicos de la BBDD.
@@ -177,5 +201,176 @@ public class MecanicoDAO {
         }
     }
 
+    /**
+     * Metodo para buscar mecanicos por nombre o apellidos.
+     * @param nombre nombre o apellidos que queremos buscar
+     * @return lista de mecanicos encontrados
+     * @throws SQLException si hay algun error en la consulta
+     */
+    public List<Mecanico> findByNombre(String nombre) throws SQLException {
 
+        List<Mecanico> mecanicos = new ArrayList<>();
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return mecanicos;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_FIND_BY_NOMBRE)) {
+
+            ps.setString(1, "%" + nombre + "%");
+            ps.setString(2, "%" + nombre + "%");
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+                    mecanicos.add(new Mecanico(
+                            rs.getInt("id_mecanico"),
+                            rs.getString("nombre"),
+                            rs.getString("apellidos"),
+                            rs.getString("especialidad")
+                    ));
+                }
+            }
+        }
+
+        return mecanicos;
+    }
+    /**
+     * Metodo para buscar mecanicos por especialidad.
+     * @param especialidad especialidad que queremos buscar
+     * @return lista de mecanicos encontrados
+     * @throws SQLException si hay algun error en la consulta
+     */
+    public List<Mecanico> findByEspecialidad(String especialidad)
+            throws SQLException {
+
+        List<Mecanico> mecanicos = new ArrayList<>();
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return mecanicos;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_FIND_BY_ESPECIALIDAD)) {
+
+            ps.setString(1, "%" + especialidad + "%");
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+                    mecanicos.add(new Mecanico(
+                            rs.getInt("id_mecanico"),
+                            rs.getString("nombre"),
+                            rs.getString("apellidos"),
+                            rs.getString("especialidad")
+                    ));
+                }
+            }
+        }
+
+        return mecanicos;
+    }
+    /**
+     * Metodo para obtener mecanicos con reparaciones
+     * de un estado determinado.
+     * @param estado estado de la reparacion
+     * @return lista de mecanicos encontrados
+     * @throws SQLException si hay algun error en la consulta
+     */
+    public List<Mecanico> findByEstadoReparacion(EstadoReparacion estado)
+            throws SQLException {
+
+        List<Mecanico> mecanicos = new ArrayList<>();
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return mecanicos;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_FIND_BY_ESTADO_REPARACION)) {
+
+            ps.setString(1, estado.name());
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+                    mecanicos.add(new Mecanico(
+                            rs.getInt("id_mecanico"),
+                            rs.getString("nombre"),
+                            rs.getString("apellidos"),
+                            rs.getString("especialidad")
+                    ));
+                }
+            }
+        }
+
+        return mecanicos;
+    }
+    /**
+     * Metodo para obtener los mecanicos que no tienen
+     * ninguna reparacion asignada.
+     * @return lista de mecanicos sin reparaciones
+     * @throws SQLException si hay algun error en la consulta
+     */
+    public List<Mecanico> findSinReparaciones() throws SQLException {
+
+        List<Mecanico> mecanicos = new ArrayList<>();
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return mecanicos;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_FIND_SIN_REPARACIONES);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                mecanicos.add(new Mecanico(
+                        rs.getInt("id_mecanico"),
+                        rs.getString("nombre"),
+                        rs.getString("apellidos"),
+                        rs.getString("especialidad")
+                ));
+            }
+        }
+
+        return mecanicos;
+    }
+    /**
+     * Metodo para obtener mecanicos con un numero minimo
+     * de reparaciones asignadas.
+     * @param minimo numero minimo de reparaciones
+     * @return lista de mecanicos que cumplen la condicion
+     * @throws SQLException si hay algun error en la consulta
+     */
+    public List<Mecanico> findConMinimoReparaciones(int minimo)
+            throws SQLException {
+
+        List<Mecanico> mecanicos = new ArrayList<>();
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return mecanicos;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_FIND_CON_MINIMO_REPARACIONES)) {
+
+            ps.setInt(1, minimo);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+                    mecanicos.add(new Mecanico(
+                            rs.getInt("id_mecanico"),
+                            rs.getString("nombre"),
+                            rs.getString("apellidos"),
+                            rs.getString("especialidad")
+                    ));
+                }
+            }
+        }
+
+        return mecanicos;
+    }
 }
