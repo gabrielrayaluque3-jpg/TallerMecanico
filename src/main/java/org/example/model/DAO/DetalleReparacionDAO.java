@@ -15,7 +15,7 @@ public class DetalleReparacionDAO {
     private static final String SQL_FIND_ALL =
             "SELECT * FROM detalle_reparacion";
 
-    private static final String SQL_GET_BY_ID =
+    private static final String SQL_FIND_BY_ID =
             "SELECT * FROM detalle_reparacion " +
                     "WHERE id_reparacion = ? AND id_recambio = ?";
 
@@ -70,7 +70,7 @@ public class DetalleReparacionDAO {
      * @return detalle encontrado o null
      * @throws SQLException si hay algun error en la consulta
      */
-    public DetalleReparacion getById(int idReparacion, int idRecambio)
+    public DetalleReparacion findById(int idReparacion, int idRecambio)
             throws SQLException {
 
         DetalleReparacion detalle = null;
@@ -80,7 +80,7 @@ public class DetalleReparacionDAO {
             return detalle;
         }
 
-        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_ID)) {
+        try (PreparedStatement ps = conn.prepareStatement(SQL_FIND_BY_ID)) {
 
             ps.setInt(1, idReparacion);
             ps.setInt(2, idRecambio);

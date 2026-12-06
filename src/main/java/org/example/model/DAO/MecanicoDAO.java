@@ -2,7 +2,7 @@ package org.example.model.DAO;
 
 import org.example.model.connection.MySQLConnection;
 import org.example.model.entity.Mecanico;
-
+import org.example.model.utils.EstadoReparacion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -15,7 +15,7 @@ public class MecanicoDAO {
     private static final String SQL_FIND_ALL =
             "SELECT * FROM mecanico";
 
-    private static final String SQL_GET_BY_ID =
+    private static final String SQL_FIND_BY_ID =
             "SELECT * FROM mecanico WHERE id_mecanico = ?";
 
     private static final String SQL_SAVE =
@@ -67,7 +67,7 @@ public class MecanicoDAO {
      * @return mecanico encontrado o null
      * @throws SQLException si hay algun error en la consulta
      */
-    public Mecanico getById(int idMecanico) throws SQLException {
+    public Mecanico findById(int idMecanico) throws SQLException {
 
         Mecanico mecanico = null;
         Connection conn = MySQLConnection.getConnection();
@@ -76,7 +76,7 @@ public class MecanicoDAO {
             return mecanico;
         }
 
-        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_ID)) {
+        try (PreparedStatement ps = conn.prepareStatement(SQL_FIND_BY_ID)) {
 
             ps.setInt(1, idMecanico);
 
