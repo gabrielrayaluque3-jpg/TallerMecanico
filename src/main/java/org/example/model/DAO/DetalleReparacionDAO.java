@@ -32,6 +32,23 @@ public class DetalleReparacionDAO {
             "DELETE FROM detalle_reparacion " +
                     "WHERE id_reparacion = ? AND id_recambio = ?";
 
+    private static final String SQL_FIND_BY_REPARACION =
+            "SELECT * FROM detalle_reparacion WHERE id_reparacion = ?";
+
+    private static final String SQL_FIND_BY_MATRICULA =
+            "SELECT d.* FROM detalle_reparacion d " +
+                    "JOIN reparacion r ON d.id_reparacion = r.id_reparacion " +
+                    "JOIN vehiculo v ON r.id_vehiculo = v.id_vehiculo " +
+                    "WHERE v.matricula = ?";
+
+    private static final String SQL_FIND_BY_REFERENCIA =
+            "SELECT d.* FROM detalle_reparacion d " +
+                    "JOIN recambio r ON d.id_recambio = r.id_recambio " +
+                    "WHERE r.referencia = ?";
+
+    private static final String SQL_GET_TOTAL_RECAMBIOS =
+            "SELECT COALESCE(SUM(cantidad * precio_unitario), 0) AS total " +
+                    "FROM detalle_reparacion WHERE id_reparacion = ?";
     /**
      * Metodo para obtener todos los detalles de reparacion de la BBDD.
      * @return lista de detalles de reparacion
@@ -183,6 +200,145 @@ public class DetalleReparacionDAO {
 
             return rowsAffected > 0;
         }
+
+    }
+    /**
+     * Metodo para obtener todos los detalles de una reparacion.
+     * @param idReparacion identificador de la reparacion
+     * @return lista de detalles de la reparacion
+     * @throws SQLException si hay algun error en la consulta
+     */
+    public List<DetalleReparacion> findByReparacion(int idReparacion)
+            throws SQLException {
+
+        List<DetalleReparacion> detalles = new ArrayList<>();
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return detalles;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_FIND_BY_REPARACION)) {
+
+            ps.setInt(1, idReparacion);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+                    detalles.add(new DetalleReparacion(
+                            rs.getInt("id_reparacion"),
+                            rs.getInt("id_recambio"),
+                            rs.getInt("cantidad"),
+                            rs.getDouble("precio_unitario")
+                    ));
+                }
+            }
+        }
+
+        return detalles;
+    }
+    /**
+     * Metodo para obtener los detalles de las reparaciones
+     * de un vehiculo a partir de su matricula.
+     * @param matricula matricula del vehiculo
+     * @return lista de detalles de reparacion
+     * @throws SQLException si hay algun error en la consulta
+     */
+    public List<DetalleReparacion> findByMatricula(String matricula)
+            throws SQLException {
+
+        List<DetalleReparacion> detalles = new ArrayList<>();
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return detalles;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_FIND_BY_MATRICULA)) {
+
+            ps.setString(1, matricula);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+                    detalles.add(new DetalleReparacion(
+                            rs.getInt("id_reparacion"),
+                            rs.getInt("id_recambio"),
+                            rs.getInt("cantidad"),
+                            rs.getDouble("precio_unitario")
+                    ));
+                }
+            }
+        }
+
+        return detalles;
+    }
+    /**
+     * Metodo para obtener los detalles de reparacion
+     * asociados a un recambio.
+     * @param referencia referencia del recambio
+     * @return lista de detalles encontrados
+     * @throws SQLException si hay algun error en la consulta
+     */
+    public List<DetalleReparacion> findByReferencia(String referencia)
+            throws SQLException {
+
+        List<DetalleReparacion> detalles = new ArrayList<>();
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return detalles;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_FIND_BY_REFERENCIA)) {
+
+            ps.setString(1, referencia);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+                    detalles.add(new DetalleReparacion(
+                            rs.getInt("id_reparacion"),
+                            rs.getInt("id_recambio"),
+                            rs.getInt("cantidad"),
+                            rs.getDouble("precio_unitario")
+                    ));
+                }
+            }
+        }
+
+        return detalles;
+    }
+    /**
+     * Metodo para calcular el coste total de los recambios
+     * utilizados en una reparacion.
+     * @param idReparacion identificador de la reparacion
+     * @return coste total de los recambios
+     * @throws SQLException si hay algun error en la consulta
+     */
+    public double getTotalRecambios(int idReparacion)
+            throws SQLException {
+
+        double total = 0.0;
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return total;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_TOTAL_RECAMBIOS)) {
+
+            ps.setInt(1, idReparacion);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+                    total = rs.getDouble("total");
+                }
+            }
+        }
+
+        return total;
     }
 
 
