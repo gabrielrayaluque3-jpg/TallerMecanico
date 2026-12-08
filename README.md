@@ -195,7 +195,7 @@ La clase principal es `org.example.model.Principal`.
 ## 👨‍💻 Autores
 
 | Sergio Aguilar Alférez | 
-| Nombre del integrante 2 | 
+| Gabriel Raya Luque| 
 
 
 ## 🔮 Posibles mejoras
