@@ -1,5 +1,5 @@
 
-package org.example.model.controller;
+package org.example.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;

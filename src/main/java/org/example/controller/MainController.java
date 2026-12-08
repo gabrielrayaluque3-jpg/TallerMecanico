@@ -1,4 +1,4 @@
-package org.example.model.controller;
+package org.example.controller;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
