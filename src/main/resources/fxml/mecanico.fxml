@@ -1,0 +1,135 @@
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.model.controller.MecanicoController"
+      spacing="15">
+
+    <padding>
+        <Insets top="20" bottom="20" left="20" right="20"/>
+    </padding>
+
+    <Label text="Gestion de mecanicos"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <!-- Buscador -->
+
+    <HBox spacing="10">
+
+        <TextField fx:id="txtBuscar"
+                   promptText="Nombre o apellidos"
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button text="Buscar"
+                onAction="#buscar"/>
+
+        <Button text="Mostrar todos"
+                onAction="#cargarMecanicos"/>
+
+    </HBox>
+
+    <!-- Consultas avanzadas -->
+
+    <FlowPane hgap="10" vgap="10">
+
+        <Button text="Por especialidad"
+                onAction="#buscarPorEspecialidad"/>
+
+        <Button text="Sin reparaciones"
+                onAction="#buscarSinReparaciones"/>
+
+        <Button text="Minimo de reparaciones"
+                onAction="#buscarConMinimoReparaciones"/>
+
+    </FlowPane>
+
+    <HBox spacing="10">
+
+        <ComboBox fx:id="cmbEstado"
+                  promptText="Estado de reparacion"/>
+
+        <Button text="Filtrar por estado"
+                onAction="#buscarPorEstado"/>
+
+    </HBox>
+
+    <!-- Tabla de mecanicos -->
+
+    <TableView fx:id="tablaMecanicos"
+               VBox.vgrow="ALWAYS"
+               onMouseClicked="#seleccionarMecanico"
+               onKeyReleased="#seleccionarMecanico">
+
+        <columns>
+
+            <TableColumn fx:id="colId"
+                         text="ID" prefWidth="60"/>
+
+            <TableColumn fx:id="colNombre"
+                         text="Nombre" prefWidth="180"/>
+
+            <TableColumn fx:id="colApellidos"
+                         text="Apellidos" prefWidth="220"/>
+
+            <TableColumn fx:id="colEspecialidad"
+                         text="Especialidad" prefWidth="220"/>
+
+        </columns>
+
+    </TableView>
+
+    <!-- Formulario -->
+
+    <Label text="Datos del mecanico"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="15" vgap="10">
+
+        <Label text="Nombre:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="0"/>
+
+        <TextField fx:id="txtNombre"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="0"/>
+
+        <Label text="Apellidos:"
+               GridPane.columnIndex="2"
+               GridPane.rowIndex="0"/>
+
+        <TextField fx:id="txtApellidos"
+                   GridPane.columnIndex="3"
+                   GridPane.rowIndex="0"/>
+
+        <Label text="Especialidad:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="1"/>
+
+        <TextField fx:id="txtEspecialidad"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="1"/>
+
+    </GridPane>
+
+    <!-- Botones CRUD -->
+
+    <HBox spacing="15">
+
+        <Button text="Añadir"
+                onAction="#guardar"/>
+
+        <Button text="Modificar"
+                onAction="#modificar"/>
+
+        <Button text="Eliminar"
+                onAction="#eliminar"/>
+
+        <Button text="Limpiar"
+                onAction="#limpiar"/>
+
+    </HBox>
+
+</VBox>
