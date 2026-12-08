@@ -1,6 +1,4 @@
-
 package org.example.model.entity;
-
 
 import org.example.model.utils.EstadoReparacion;
 
@@ -9,29 +7,27 @@ import java.time.LocalDate;
 public class Reparacion {
 
     private int idReparacion;
-    private int idVehiculo;
-    private int idMecanico;
+    private Vehiculo vehiculo;
+    private Mecanico mecanico;
     private LocalDate fechaEntrada;
     private LocalDate fechaSalida;
     private String descripcion;
     private EstadoReparacion estado;
     private double costeManoObra;
 
-    // Constructor vacío
     public Reparacion() {
         this.estado = EstadoReparacion.PENDIENTE;
         this.costeManoObra = 0.0;
     }
 
-    // Constructor completo
-    public Reparacion(int idReparacion, int idVehiculo,
-                      int idMecanico, LocalDate fechaEntrada,
+    public Reparacion(int idReparacion, Vehiculo vehiculo,
+                      Mecanico mecanico, LocalDate fechaEntrada,
                       LocalDate fechaSalida, String descripcion,
                       EstadoReparacion estado, double costeManoObra) {
 
         this.idReparacion = idReparacion;
-        this.idVehiculo = idVehiculo;
-        this.idMecanico = idMecanico;
+        this.vehiculo = vehiculo;
+        this.mecanico = mecanico;
         this.fechaEntrada = fechaEntrada;
         this.fechaSalida = fechaSalida;
         this.descripcion = descripcion;
@@ -39,17 +35,15 @@ public class Reparacion {
         this.costeManoObra = costeManoObra;
     }
 
-    // Constructor sin ID
-    public Reparacion(int idVehiculo, int idMecanico,
+    public Reparacion(Vehiculo vehiculo, Mecanico mecanico,
                       LocalDate fechaEntrada, LocalDate fechaSalida,
                       String descripcion, EstadoReparacion estado,
                       double costeManoObra) {
 
-        this(0, idVehiculo, idMecanico, fechaEntrada,
+        this(0, vehiculo, mecanico, fechaEntrada,
                 fechaSalida, descripcion, estado, costeManoObra);
     }
 
-    // Getters y setters
     public int getIdReparacion() {
         return idReparacion;
     }
@@ -58,20 +52,20 @@ public class Reparacion {
         this.idReparacion = idReparacion;
     }
 
-    public int getIdVehiculo() {
-        return idVehiculo;
+    public Vehiculo getVehiculo() {
+        return vehiculo;
     }
 
-    public void setIdVehiculo(int idVehiculo) {
-        this.idVehiculo = idVehiculo;
+    public void setVehiculo(Vehiculo vehiculo) {
+        this.vehiculo = vehiculo;
     }
 
-    public int getIdMecanico() {
-        return idMecanico;
+    public Mecanico getMecanico() {
+        return mecanico;
     }
 
-    public void setIdMecanico(int idMecanico) {
-        this.idMecanico = idMecanico;
+    public void setMecanico(Mecanico mecanico) {
+        this.mecanico = mecanico;
     }
 
     public LocalDate getFechaEntrada() {
