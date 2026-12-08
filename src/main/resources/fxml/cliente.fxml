@@ -4,7 +4,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/25"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.model.controller.ClienteController"
+      fx:controller="org.example.controller.ClienteController"
       spacing="15">
 
     <padding>

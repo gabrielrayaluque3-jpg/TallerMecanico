@@ -1,4 +1,4 @@
-package org.example.model.controller;
+package org.example.controller;
 
 public class ConsultasController {
 }
