@@ -1,0 +1,147 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controller.ClienteController"
+      spacing="15">
+
+    <padding>
+        <Insets top="20" bottom="20" left="20" right="20"/>
+    </padding>
+
+    <Label text="Gestion de clientes"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <!-- Buscador -->
+
+    <HBox spacing="10">
+
+        <TextField fx:id="txtBuscar"
+                   promptText="Nombre, apellidos, DNI o telefono"
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button text="Buscar"
+                onAction="#buscar"/>
+
+        <Button text="Mostrar todos"
+                onAction="#cargarClientes"/>
+
+    </HBox>
+
+    <!-- Consultas avanzadas -->
+
+    <FlowPane hgap="10" vgap="10">
+
+        <Button text="Buscar por matricula"
+                onAction="#buscarPorMatricula"/>
+
+        <Button text="Con varios vehiculos"
+                onAction="#buscarConVariosVehiculos"/>
+
+        <Button text="Sin vehiculos"
+                onAction="#buscarSinVehiculos"/>
+
+    </FlowPane>
+
+    <!-- Tabla de clientes -->
+
+    <TableView fx:id="tablaClientes"
+               VBox.vgrow="ALWAYS"
+               onMouseClicked="#seleccionarCliente"
+               onKeyReleased="#seleccionarCliente">
+
+        <columns>
+
+            <TableColumn fx:id="colId"
+                         text="ID" prefWidth="45"/>
+
+            <TableColumn fx:id="colDni"
+                         text="DNI" prefWidth="100"/>
+
+            <TableColumn fx:id="colNombre"
+                         text="Nombre" prefWidth="110"/>
+
+            <TableColumn fx:id="colApellidos"
+                         text="Apellidos" prefWidth="145"/>
+
+            <TableColumn fx:id="colTelefono"
+                         text="Telefono" prefWidth="100"/>
+
+            <TableColumn fx:id="colEmail"
+                         text="Email" prefWidth="180"/>
+
+        </columns>
+
+    </TableView>
+
+    <!-- Formulario -->
+
+    <Label text="Datos del cliente"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="15" vgap="10">
+
+        <Label text="DNI:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="0"/>
+
+        <TextField fx:id="txtDni"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="0"/>
+
+        <Label text="Nombre:"
+               GridPane.columnIndex="2"
+               GridPane.rowIndex="0"/>
+
+        <TextField fx:id="txtNombre"
+                   GridPane.columnIndex="3"
+                   GridPane.rowIndex="0"/>
+
+        <Label text="Apellidos:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="1"/>
+
+        <TextField fx:id="txtApellidos"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="1"/>
+
+        <Label text="Telefono:"
+               GridPane.columnIndex="2"
+               GridPane.rowIndex="1"/>
+
+        <TextField fx:id="txtTelefono"
+                   GridPane.columnIndex="3"
+                   GridPane.rowIndex="1"/>
+
+        <Label text="Email:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="2"/>
+
+        <TextField fx:id="txtEmail"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="2"
+                   GridPane.columnSpan="3"/>
+
+    </GridPane>
+
+    <!-- Botones CRUD -->
+
+    <HBox spacing="15">
+
+        <Button text="Añadir"
+                onAction="#guardar"/>
+
+        <Button text="Modificar"
+                onAction="#modificar"/>
+
+        <Button text="Eliminar"
+                onAction="#eliminar"/>
+
+        <Button text="Limpiar"
+                onAction="#limpiar"/>
+
+    </HBox>
+
+</VBox>
