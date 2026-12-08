@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
@@ -95,7 +94,7 @@
 
     <Separator/>
 
-    <!-- ESTADO DE LAS REPARACIONES -->
+
 
     <Label text="Estado de las reparaciones"
            style="-fx-font-size: 18px;

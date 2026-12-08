@@ -12,15 +12,20 @@ import java.net.URL;
 
         @FXML
         private StackPane panelCentral;
+        /**
+         * Inicializa la ventana principal.
+         */
+        @FXML
+        public void initialize() {
+            mostrarInicio();
+        }
 
+        /**
+         * Muestra la pantalla de inicio del taller.
+         */
         @FXML
         public void mostrarInicio() {
-
-            Label label = new Label("Bienvenido al taller mecanico");
-            label.setStyle("-fx-font-size: 25px;");
-
-            panelCentral.getChildren().clear();
-            panelCentral.getChildren().add(label);
+            cargarVista("inicio.fxml");
         }
 
         @FXML
