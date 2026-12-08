@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controller.InicioController"
+      spacing="15"
+      style="-fx-background-color: #f2f2f2;">
+
+    <padding>
+        <Insets top="25" bottom="25"
+                left="25" right="25"/>
+    </padding>
+
+    <Label text="Bienvenido al taller mecanico"
+           style="-fx-font-size: 26px;
+                  -fx-font-weight: bold;"/>
+
+    <Label text="Resumen general del taller"
+           style="-fx-font-size: 16px;
+                  -fx-text-fill: #666666;"/>
+
+    <!-- RESUMEN GENERAL -->
+
+    <HBox spacing="15">
+
+        <VBox spacing="10" alignment="CENTER"
+              HBox.hgrow="ALWAYS" maxWidth="Infinity"
+              style="-fx-background-color: #344454;
+                     -fx-background-radius: 8;
+                     -fx-padding: 20;">
+
+            <Label text="Clientes"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 16px;"/>
+
+            <Label fx:id="lblClientes" text="-"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 32px;
+                          -fx-font-weight: bold;"/>
+        </VBox>
+
+        <VBox spacing="10" alignment="CENTER"
+              HBox.hgrow="ALWAYS" maxWidth="Infinity"
+              style="-fx-background-color: #344454;
+                     -fx-background-radius: 8;
+                     -fx-padding: 20;">
+
+            <Label text="Vehiculos"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 16px;"/>
+
+            <Label fx:id="lblVehiculos" text="-"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 32px;
+                          -fx-font-weight: bold;"/>
+        </VBox>
+
+        <VBox spacing="10" alignment="CENTER"
+              HBox.hgrow="ALWAYS" maxWidth="Infinity"
+              style="-fx-background-color: #344454;
+                     -fx-background-radius: 8;
+                     -fx-padding: 20;">
+
+            <Label text="Mecanicos"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 16px;"/>
+
+            <Label fx:id="lblMecanicos" text="-"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 32px;
+                          -fx-font-weight: bold;"/>
+        </VBox>
+
+        <VBox spacing="10" alignment="CENTER"
+              HBox.hgrow="ALWAYS" maxWidth="Infinity"
+              style="-fx-background-color: #344454;
+                     -fx-background-radius: 8;
+                     -fx-padding: 20;">
+
+            <Label text="Recambios"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 16px;"/>
+
+            <Label fx:id="lblRecambios" text="-"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 32px;
+                          -fx-font-weight: bold;"/>
+        </VBox>
+
+    </HBox>
+
+    <Separator/>
+
+    <!-- ESTADO DE LAS REPARACIONES -->
+
+    <Label text="Estado de las reparaciones"
+           style="-fx-font-size: 18px;
+                  -fx-font-weight: bold;"/>
+
+    <HBox spacing="15">
+
+        <VBox spacing="10" alignment="CENTER"
+              HBox.hgrow="ALWAYS" maxWidth="Infinity"
+              style="-fx-background-color: #e6b450;
+                     -fx-background-radius: 8;
+                     -fx-padding: 15;">
+
+            <Label text="Pendientes"
+                   style="-fx-font-size: 16px;"/>
+
+            <Label fx:id="lblPendientes" text="-"
+                   style="-fx-font-size: 30px;
+                          -fx-font-weight: bold;"/>
+        </VBox>
+
+        <VBox spacing="10" alignment="CENTER"
+              HBox.hgrow="ALWAYS" maxWidth="Infinity"
+              style="-fx-background-color: #397cc5;
+                     -fx-background-radius: 8;
+                     -fx-padding: 15;">
+
+            <Label text="En reparacion"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 16px;"/>
+
+            <Label fx:id="lblEnReparacion" text="-"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 30px;
+                          -fx-font-weight: bold;"/>
+        </VBox>
+
+        <VBox spacing="10" alignment="CENTER"
+              HBox.hgrow="ALWAYS" maxWidth="Infinity"
+              style="-fx-background-color: #39866a;
+                     -fx-background-radius: 8;
+                     -fx-padding: 15;">
+
+            <Label text="Finalizadas"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 16px;"/>
+
+            <Label fx:id="lblFinalizadas" text="-"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 30px;
+                          -fx-font-weight: bold;"/>
+        </VBox>
+
+    </HBox>
+
+    <Separator/>
+
+    <!-- AVISOS DEL ALMACEN -->
+
+    <Label text="Recambios con stock bajo"
+           style="-fx-font-size: 18px;
+                  -fx-font-weight: bold;"/>
+
+    <Label text="Recambios con 5 unidades o menos"
+           style="-fx-text-fill: #666666;"/>
+
+    <TableView fx:id="tablaStock"
+               VBox.vgrow="ALWAYS"
+               minHeight="120"
+               prefHeight="180">
+
+        <columns>
+
+            <TableColumn fx:id="colNombre"
+                         text="Recambio"
+                         prefWidth="250"/>
+
+            <TableColumn fx:id="colReferencia"
+                         text="Referencia"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="colStock"
+                         text="Stock disponible"
+                         prefWidth="150"/>
+
+        </columns>
+
+        <placeholder>
+            <Label text="No hay recambios con stock bajo"/>
+        </placeholder>
+
+    </TableView>
+
+    <Button text="Actualizar datos"
+            onAction="#cargarDatos"
+            style="-fx-background-color: #344454;
+                   -fx-text-fill: white;
+                   -fx-font-size: 14px;
+                   -fx-padding: 10 20 10 20;
+                   -fx-background-radius: 5;
+                   -fx-cursor: hand;"/>
+
+</VBox>
