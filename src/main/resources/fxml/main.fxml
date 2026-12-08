@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.model.controller.MainController"
+            prefWidth="1000" prefHeight="650">
+
+    <top>
+        <Label text="TALLER MECANICO"
+               maxWidth="Infinity"
+               alignment="CENTER"
+               style="-fx-background-color: #263544;
+                      -fx-text-fill: white;
+                      -fx-font-size: 24px;
+                      -fx-padding: 20px;"/>
+    </top>
+
+    <left>
+        <VBox spacing="15"
+              prefWidth="200"
+              style="-fx-background-color: #344454;">
+
+            <padding>
+                <Insets top="20" bottom="20"
+                        left="15" right="15"/>
+            </padding>
+
+            <Button text="Inicio"
+                    maxWidth="Infinity"
+                    onAction="#mostrarInicio"/>
+
+            <Button text="Clientes"
+                    maxWidth="Infinity"
+                    onAction="#mostrarClientes"/>
+
+            <Button text="Vehiculos"
+                    maxWidth="Infinity"
+                    onAction="#mostrarVehiculos"/>
+
+            <Button text="Mecanicos"
+                    maxWidth="Infinity"
+                    onAction="#mostrarMecanicos"/>
+
+            <Button text="Reparaciones"
+                    maxWidth="Infinity"
+                    onAction="#mostrarReparaciones"/>
+
+            <Button text="Recambios"
+                    maxWidth="Infinity"
+                    onAction="#mostrarRecambios"/>
+
+            <Button text="Detalles de reparacion"
+                    maxWidth="Infinity"
+                    onAction="#mostrarDetalles"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="panelCentral">
+
+            <Label text="Bienvenido al taller mecanico"
+                   style="-fx-font-size: 25px;"/>
+
+        </StackPane>
+    </center>
+
+    <bottom>
+        <Label text="Taller Mecanico - Gestion del taller"
+               maxWidth="Infinity"
+               alignment="CENTER"
+               style="-fx-background-color: #dddddd;
+                      -fx-padding: 10px;"/>
+    </bottom>
+
+</BorderPane>
